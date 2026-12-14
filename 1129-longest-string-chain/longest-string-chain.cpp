@@ -1,34 +1,33 @@
 class Solution {
 public:
-    bool predecessor(string s1,string s2){
-        if(s1.size()+1!=s2.size()) return false;
-        int i =0;int j =0;
-        while(i<s1.size() && j<s2.size()){
-            if(s1[i]==s2[j]){
-                i++;
-                j++;
-            }else{
-                j++;
-            }
-        }
-        return i==s1.size();
+    bool f(string x, string y) {
+        bool flg = 1;
+        int i = 0, j = 0;
+        while(i < x.size() && j < y.size()) {
+            if(x[i] != y[j]) {
+                if(!flg) return 0;
+                flg = 0;
+                ++j;
+                continue;
+            } ++i; ++j;
+        } return (i == x.size());
     }
-    int longestStrChain(vector<string>& words) {
-        int n = words.size();
-        if(n==1) return words[0].length();
-        sort(words.begin(),words.end(),[](string &a,string &b){
-            return a.size()<b.size();
+    int longestStrChain(vector<string>&a) {
+        int n = (int)a.size();
+        sort(a.begin(), a.end(), [](const auto &p, const auto &q){
+            return p.size() < q.size();
         });
-        vector<int> dp(n,1);
-        int ans=1;
-        for(int i = n-2;i>=0;i--){
-            for(int j=i+1;j<n;j++){
-                if(predecessor(words[i],words[j])){
-                    dp[i]=max(dp[i],1+dp[j]);
+        vector<int> dp(n, 1);
+        int mx = 0;
+        for(int i = 0; i < n; ++i) {
+            for(int j = 0; j < i; ++j) {
+                int x = (int)a[j].size() + 1;
+                int y = (int)a[i].size();
+                if(x != y) continue;
+                if(dp[i] < dp[j] + 1 && f(a[j], a[i])) {
+                    dp[i] = dp[j] + 1;
                 }
-            }
-            ans=max(ans,dp[i]);
-        }
-        return ans;
+            } mx = max(dp[i], mx);
+        } return mx;
     }
 };
