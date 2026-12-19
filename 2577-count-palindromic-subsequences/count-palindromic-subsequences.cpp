@@ -1,48 +1,46 @@
-
 class Solution {
 public:
     int countPalindromes(string s) {
         int n = s.size();
-        int mod = 1e9 + 7;
+        const int mod = 1e9 + 7;
 
-        vector<vector<vector<long long>>> suf(
-            n+1, vector<vector<long long>>(10, vector<long long>(10, 0))
-        );
+        long long left[10][10] = {};
+        long long right[10][10] = {};
 
-        vector<long long> cnt(10, 0);
+        long long leftCount[10] = {};
+        long long rightCount[10] = {}; 
 
-        for(int i=n-1; i>=0; i--) {
-            suf[i] = suf[i+1];
-
-            int d = s[i]-'0';
-
-            for(int b=0; b<10; b++) {
-                suf[i][d][b] += cnt[b];
+        int ans = 0;
+        for(int i = n-1; i>= 0; i--){
+            int x = s[i] - '0';
+            for(int j = 0; j < 10; j++){
+                right[x][j] += rightCount[j];
             }
-
-            cnt[d]++;
+            rightCount[x]++;
         }
 
-        vector<vector<long long>> left(10, vector<long long>(10, 0));
-        vector<long long> freq(10, 0);
+        for(int i = 0; i < n; i++){ // middle element
+            int x = s[i] - '0';
 
-        long long ans = 0;
+            // Remove middle element from right
+            rightCount[x]--;
 
-        for(int i=0; i<n; i++) {
+            for(int j = 0; j < 10; j++){
+                right[x][j] -= rightCount[j];
+            }
 
-            for(int a=0; a<10; a++) {
-                for(int b=0; b<10; b++) {
-                    ans = (ans + left[a][b] * suf[i+1][b][a]) % mod;
+            // Calculating answers
+            for(int a = 0; a < 10; a++){
+                for(int b = 0; b < 10; b++){
+                    ans = (ans + left[a][b] * right[b][a]) % mod;
                 }
             }
 
-            int d = s[i]-'0';
-
-            for(int a=0; a<10; a++) {
-                left[a][d] += freq[a];
+            // Adding the middle eleement to the left
+            for(int j = 0; j < 10; j++){
+                left[j][x] += leftCount[j];
             }
-
-            freq[d]++;
+            leftCount[x]++;
         }
 
         return ans;
