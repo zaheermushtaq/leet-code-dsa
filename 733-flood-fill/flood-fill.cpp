@@ -8,19 +8,17 @@ public:
         queue<pair<int,int>> q;
         q.push({sr,sc});
         image[sr][sc]=color;
-        int r[4] = {0,0,1,-1};
-        int c[4] = {1,-1,0,0};
         while(!q.empty()){
-            auto node=q.front();
+            auto [row,col] = q.front();
             q.pop();
-            int row=node.first;
-            int col=node.second;
+            int r[4] = {0,0,1,-1};
+            int c[4] = {1,-1,0,0};
             for(int i=0;i<4;i++){
-                int nr=row+r[i];
-                int nc=col+c[i];
-                if(nr>=0 && nr<m && nc>=0 && nc<n && image[nr][nc]==x){
-                    image[nr][nc]=color;
-                    q.push({nr,nc});
+                int nx=row+r[i];
+                int ny=col+c[i];
+                if(nx>=0&&nx<m&&ny>=0&&ny<n&&image[nx][ny]==x){
+                    q.push({nx,ny});
+                    image[nx][ny]=color;
                 }
             }
         }
