@@ -35,7 +35,7 @@ public:
                 grid[m-1][i]=2;
                 a--;
             }
-        }
+        };
         int r[4] = {0,0,1,-1};
         int c[4] = {1,-1,0,0};
         while(!q.empty()){
